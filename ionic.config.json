@@ -1,5 +1,5 @@
 {
-  "name": "KfzUnterscheidungszeichen",
+  "name": "KfzKennzeichen",
   "integrations": {
     "capacitor": {}
   },

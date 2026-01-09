@@ -2,5 +2,5 @@
 // Aktualisierung mit: npm run version-hochdrehen
 export abstract class Konstanten {
 
-     static readonly ZEITSTEMPEL_COMMIT = "2025-05-10 (Sat), 16:05:15";
+     static readonly ZEITSTEMPEL_COMMIT = "2026-01-09 (Fri), 12:25:04";
 }
