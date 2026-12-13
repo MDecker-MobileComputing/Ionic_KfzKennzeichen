@@ -38,6 +38,14 @@
             "scripts": []
           },
           "configurations": {
+            "github-pages": {
+              "baseHref": "https://mdecker-mobilecomputing.github.io/Ionic_KfzKennzeichen/",
+              "outputPath": {
+              "base": "docs",
+              "browser": ""
+              },
+              "sourceMap": true
+            },
             "production": {
               "budgets": [
                 {
@@ -120,7 +128,8 @@
   "cli": {
     "schematicCollections": [
       "@ionic/angular-toolkit"
-    ]
+    ],
+    "analytics": "0eaf8e54-0588-40db-9a66-d3a8cfdd929b"
   },
   "schematics": {
     "@ionic/angular-toolkit:component": {
