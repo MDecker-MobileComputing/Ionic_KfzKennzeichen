@@ -1,8 +1,8 @@
 import { Component, ViewChild } from '@angular/core';
-import { IonModal } from '@ionic/angular';
+import { IonModal } from '@ionic/angular/lazy';
 
 import { KfzKennzeichen } from '../kfz-kennzeichen';
-import { Konstanten } from '../konstanten';
+import { Konstanten     } from '../konstanten';
 
 
 /**
@@ -39,7 +39,7 @@ export class HomePage {
   public suchergebnisArray : Array<KfzKennzeichen> = [];
 
   /**
-   * Member-Variable fuer Modal-Element für Info-Button.
+   * Member-Variable für Modal-Element für Info-Button.
    * Zum Begriff "Modal" im UI-Design siehe auch: https://kulturbanause.de/faq/modal-screen/
    */
   @ViewChild(IonModal) infoModal: IonModal | null = null;

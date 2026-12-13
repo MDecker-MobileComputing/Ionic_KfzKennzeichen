@@ -7,12 +7,15 @@
  */
 
 const moment = require('moment');
-const fs     = require('fs');
+const fs     = require('fs'    );
+
+require('moment/locale/de');
+
 
 // Quellcode-Datei, in der Konstante mit anzuzeigendem Wert definiert ist
 const zieldatei = "src/app/konstanten.ts";
 
-const zeitstempel = moment().format( "YYYY-MM-DD (ddd), HH:mm:ss" ); // Beispielausgabe: 2024-05-14 (Tue), 12:32:11
+const zeitstempel = moment().locale( "de" ).format( "DD. MMMM YYYY, HH:mm:ss" ); // Beispielausgabe: 14. Mai 2026, 12:32:11
 
 const inhalt =  "// Diese Klasse wird vom Skript \"VersionHochdrehen.js\" erzeugt.\n" +
                 "// Aktualisierung mit: npm run version-hochdrehen\n"                 +
@@ -20,9 +23,9 @@ const inhalt =  "// Diese Klasse wird vom Skript \"VersionHochdrehen.js\" erzeug
                 `     static readonly ZEITSTEMPEL_COMMIT = \"${zeitstempel}\";\n`     +
                 "}";
 
-const callbackFunktion = (fehlerObj) => {
+const callbackFunktion = ( fehlerObj ) => {
 
-    if (fehlerObj) {
+    if ( fehlerObj ) {
 
           console.log( `\nFehler aufgetreten: ${error}\n` );
 

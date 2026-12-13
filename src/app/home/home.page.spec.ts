@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { IonicModule } from '@ionic/angular';
+import { RouterModule } from '@angular/router';
+import { vi } from 'vitest';
 
+import { HomePageModule } from './home.module';
 import { HomePage } from './home.page';
 
 describe('HomePage', () => {
@@ -9,8 +11,7 @@ describe('HomePage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomePage],
-      imports: [IonicModule.forRoot()]
+      imports: [HomePageModule, RouterModule.forRoot([])]
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomePage);
@@ -20,5 +21,14 @@ describe('HomePage', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('finds and closes the info modal', () => {
+    expect(component.infoModal).toBeTruthy();
+    const dismiss = vi.spyOn(component.infoModal!, 'dismiss').mockResolvedValue(true);
+
+    component.onInfoModalSchliessen();
+
+    expect(dismiss).toHaveBeenCalledOnce();
   });
 });
